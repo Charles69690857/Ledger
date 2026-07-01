@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ledger</title>
+
+<!-- PWA metadata -->
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#4A5D4E" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Ledger" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  html, body { margin: 0; padding: 0; background: #FAFAF7; }
+  * { box-sizing: border-box; }
+  .num { font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+  .cat-btn { transition: transform 0.12s ease; }
+  .cat-btn:hover { transform: translateY(-1px); }
+  .cat-btn:focus-visible, .row-input:focus-visible, .del-btn:focus-visible { outline: 2px solid #4A5D4E; outline-offset: 2px; }
+  .exp-row { transition: background 0.15s ease; }
+  .exp-row:hover { background: #F1EFE7; }
+  .exp-row:hover .del-btn { opacity: 1; }
+  .del-btn { opacity: 0; transition: opacity 0.15s ease; }
+  .bar-fill { transition: height 0.4s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .cat-btn, .exp-row, .del-btn, .bar-fill { transition: none; }
+  }
+  @media (hover: none) {
+    .del-btn { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
